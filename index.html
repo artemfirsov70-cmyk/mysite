@@ -1,0 +1,446 @@
+Готово. Сделал лендинг полностью по твоему тексту — услуги, цены, апгрейд, сборка, FAQ и форма заявки.
+
+Сохрани код как `index.html` и открой в браузере.
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Компьютерная помощь без переплат</title>
+<meta name="description" content="Чистка ПК от 500 ₽, установка Windows от 1500 ₽, апгрейд и сборка ПК под ваши задачи. Быстро, аккуратно, с гарантией.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fc; --dark:#0b1220; --ink:#111827; --muted:#64748b;
+  --blue:#2563eb; --sky:#38bdf8; --orange:#ff7a1a; --green:#22c55e;
+  --radius:22px; --shadow:0 20px 45px rgba(11,18,32,.12);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{line-height:1.15}
+.container{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.eyebrow{display:inline-block;background:#e8efff;color:var(--blue);font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;padding:8px 14px;border-radius:30px;margin-bottom:16px}
+h2{font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.subtitle{color:var(--muted);font-size:18px;max-width:720px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--orange),#ff9a3d);color:#fff;padding:16px 28px;border-radius:30px;font-weight:800;text-decoration:none;border:none;cursor:pointer;font-size:16px;box-shadow:0 12px 25px rgba(255,122,26,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-blue{background:linear-gradient(90deg,var(--blue),#3b82f6);box-shadow:0 12px 25px rgba(37,99,235,.3)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid #dde4f0;box-shadow:none}
+.btn-ghost:hover{border-color:var(--blue)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid #e6ebf5}
+.nav{max-width:1160px;margin:0 auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Unbounded';font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:26px;font-weight:700}
+.nav-links a{color:#475569;text-decoration:none}
+.nav-links a:hover{color:var(--blue)}
+.nav-phone{font-weight:900;color:var(--ink);text-decoration:none;white-space:nowrap}
+.burger{display:none;background:none;border:none;font-size:28px;cursor:pointer}
+
+/* HERO */
+.hero{padding:145px 0 55px;background:radial-gradient(circle at 12% 15%,rgba(56,189,248,.25),transparent 42%),radial-gradient(circle at 88% 10%,rgba(255,122,26,.22),transparent 40%),linear-gradient(180deg,#fff,var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.hero h1{font-family:'Unbounded';font-size:clamp(34px,5.5vw,58px);font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--sky),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:20px;color:#475569;margin:22px 0 30px;max-width:540px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust div{background:#fff;border:1px solid #e4eaf6;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px}
+.trust small{display:block;color:var(--muted);font-weight:600}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:480px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+.float{position:absolute;background:rgba(255,255,255,.96);border-radius:16px;padding:15px 18px;box-shadow:var(--shadow);font-weight:800}
+.float small{color:var(--muted);display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.float-price{left:-12px;bottom:28px}.float-time{right:-8px;top:24px}
+.float-price b{font-size:24px;color:var(--orange)}
+
+/* SERVICES */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.service{background:#fff;border:1px solid #e6ebf5;border-radius:26px;padding:32px;box-shadow:0 10px 30px rgba(11,18,32,.06);transition:.25s;position:relative;overflow:hidden}
+.service:hover{transform:translateY(-6px);border-color:#bfd6ff}
+.service.hot::after{content:"ХИТ";position:absolute;top:20px;right:20px;background:var(--orange);color:#fff;font-size:12px;font-weight:900;padding:6px 11px;border-radius:20px}
+.icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;background:#eef4ff;margin-bottom:18px}
+.price{font-family:'Unbounded';font-size:34px;margin:10px 0;color:var(--blue)}
+.price small{font-size:15px;color:var(--muted);font-family:'Manrope';font-weight:600}
+.service p{color:#475569}
+.includes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.includes span{background:#f1f5fb;border:1px solid #e2e9f5;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
+
+/* FEATURE */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:#fff;border:1px solid #e6ebf5;border-radius:28px;padding:28px;margin-top:22px;box-shadow:0 10px 30px rgba(11,18,32,.06)}
+.feature img{width:100%;height:320px;object-fit:cover;border-radius:20px}
+.feature.dark{background:var(--dark);color:#fff}
+.feature.dark .subtitle{color:#aeb9cc}
+.checklist{list-style:none;margin:20px 0 26px}
+.checklist li{padding:10px 0 10px 34px;position:relative;font-weight:600}
+.checklist li::before{content:"✓";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:#dcfce7;color:#15803d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.feature.dark .checklist li::before{background:rgba(34,197,94,.18);color:#4ade80}
+.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 26px}
+.tasks div{background:#f8fafc;border:1px solid #e6ebf5;border-radius:16px;padding:16px 10px;text-align:center;font-weight:800}
+.tasks span{font-size:28px;display:block;margin-bottom:6px}
+
+/* WHY / HOW */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.why{background:#fff;border:1px solid #e6ebf5;border-radius:20px;padding:24px}
+.why .ic{font-size:34px}
+.why h3{margin:12px 0 8px}
+.why p{color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+.step{background:#fff;border:1px solid #e6ebf5;border-radius:20px;padding:24px 18px;text-align:center;position:relative}
+.step-num{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Unbounded';font-weight:800}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+
+/* FAQ */
+.faq{max-width:840px;margin:30px auto 0}
+.faq-item{background:#fff;border:1px solid #e6ebf5;border-radius:18px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font-family:'Manrope';font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
+.faq-q span{font-size:28px;color:var(--blue);transition:.3s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 22px 22px;color:#475569}
+
+/* CTA + FORM */
+.cta{background:linear-gradient(135deg,var(--dark),#172554);color:#fff;border-radius:28px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0}
+.contacts-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;margin-top:24px;align-items:start}
+.contact-info{background:#fff;border:1px solid #e6ebf5;border-radius:24px;padding:30px}
+.contact-info a{display:block;font-size:20px;font-weight:900;color:var(--blue);text-decoration:none;margin:8px 0 18px}
+.form-card{background:#fff;border:1px solid #e6ebf5;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+.form-card label{display:block;font-weight:800;margin:16px 0 7px}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:14px 16px;border:1px solid #dbe3ef;border-radius:12px;font-family:inherit;font-size:16px;background:#fbfcfe;outline:none}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:var(--blue)}
+.estimate{margin-top:18px;background:#fff7ed;border:1px dashed #fdba74;border-radius:14px;padding:16px;display:none}
+.estimate.show{display:block}
+.estimate b{color:#c2410c}
+footer{padding:34px 0;text-align:center;color:#94a3b8;border-top:1px solid #e2e8f0}
+.floating{position:fixed;right:20px;bottom:20px;z-index:90;background:#229ed9;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 14px 30px rgba(34,158,217,.45)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero-grid,.grid-2,.feature,.contacts-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:22px;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .hero{padding-top:115px}
+  .hero-photo img{height:340px}
+  .tasks{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.steps{grid-template-columns:1fr}section{padding:52px 0}.float-price{left:12px}.float-time{right:12px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">ПК<span>ПОМОЩЬ</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Услуги и цены</a>
+      <a href="#upgrade">Апгрейд</a>
+      <a href="#build">Сборка ПК</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+    <a class="nav-phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
+    <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🏠 Выезд на дом • Гарантия на работы</span>
+      <h1>Компьютерная помощь <span>без переплат</span></h1>
+      <p class="lead">Почищу, обновлю и соберу ваш ПК так, чтобы он снова летал. Быстро, аккуратно, с гарантией.</p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn">Оставить заявку →</a>
+        <a href="tel:+79000000000" class="btn btn-ghost">📞 Позвонить</a>
+      </div>
+      <div class="trust">
+        <div>Чистка ПК<small>от 500 ₽</small></div>
+        <div>Установка Windows<small>от 1 500 ₽</small></div>
+        <div>Цена заранее<small>без скрытых доплат</small></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1200&auto=format&fit=crop" alt="Игровой компьютер">
+      <div class="float float-price"><small>Полная чистка ПК</small><b>500 ₽</b></div>
+      <div class="float float-time"><small>Время работы</small>30–60 минут</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container reveal">
+    <span class="eyebrow">Услуги и цены</span>
+    <h2>Что я делаю</h2>
+    <p class="subtitle">Фиксированные цены. Называю стоимость заранее — до начала работы.</p>
+
+    <div class="grid-2">
+      <article class="service hot">
+        <div class="icon">🧹</div>
+        <h3>Полная чистка ПК</h3>
+        <div class="price">500 ₽</div>
+        <p>Комплексная чистка компьютера: убираю пыль из корпуса и кулеров, меняю термопасту, продуваю радиаторы. После процедуры ПК перестаёт гудеть, меньше греется и работает тише.</p>
+        <p style="margin-top:12px"><b>Идеально,</b> если компьютер не чистился больше года.</p>
+        <div class="includes">
+          <span>✨ Убрать пыль</span><span>🌀 Продуть кулеры</span><span>🌡️ Новая термопаста</span><span>❄️ Продуть радиаторы</span>
+        </div>
+        <button class="btn btn-blue" onclick="orderService('clean')">Заказать чистку</button>
+      </article>
+
+      <article class="service">
+        <div class="icon">💿</div>
+        <h3>Установка Windows с драйверами</h3>
+        <div class="price">1 500 ₽</div>
+        <p>Ставлю лицензионную или сборку Windows (по вашему выбору), устанавливаю все драйверы, обновления и базовый набор программ. Настрою систему так, чтобы она работала стабильно и быстро с первого дня.</p>
+        <p style="margin-top:12px"><b>Ваши документы и файлы сохраняю.</b></p>
+        <div class="includes">
+          <span>🪟 Windows</span><span>⚙️ Все драйверы</span><span>🔄 Обновления</span><span>📁 Файлы сохраню</span>
+        </div>
+        <button class="btn btn-blue" onclick="orderService('windows')">Установить Windows</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="upgrade" style="padding-top:20px">
+  <div class="container reveal">
+    <div class="feature">
+      <img src="https://images.unsplash.com/photo-1593640408188-4053a79f9a6c?q=80&w=1200&auto=format&fit=crop" alt="Апгрейд компьютера">
+      <div>
+        <span class="eyebrow">Апгрейд</span>
+        <h2>Апгрейд вашего ПК</h2>
+        <p class="subtitle">Думаете, что пора менять компьютер? Сначала покажу, что можно улучшить без покупки нового.</p>
+        <ul class="checklist">
+          <li>Подберу комплектующие под ваш бюджет и задачи</li>
+          <li>SSD вместо старого HDD — компьютер полетит</li>
+          <li>Больше оперативной памяти</li>
+          <li>Современная видеокарта или процессор</li>
+        </ul>
+        <p style="color:#475569;margin-bottom:24px">Обновлённый ПК будет работать как новый — и это дешевле полной замены.</p>
+        <button class="btn" onclick="orderService('upgrade')">Проверить мой ПК</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" style="padding-top:20px">
+  <div class="container reveal">
+    <div class="feature dark">
+      <div>
+        <span class="eyebrow" style="background:rgba(56,189,248,.15);color:#38bdf8">Сборка с нуля</span>
+        <h2>Сборка ПК под ваши задачи</h2>
+        <p class="subtitle">Соберу компьютер с нуля: для работы, учёбы, игр или монтажа.</p>
+        <div class="tasks">
+          <div><span>💼</span>Работа</div>
+          <div><span>🎓</span>Учёба</div>
+          <div><span>🎮</span>Игры</div>
+          <div><span>🎬</span>Монтаж</div>
+        </div>
+        <ul class="checklist">
+          <li>Подберу оптимальную конфигурацию в рамках бюджета</li>
+          <li>Закуплю и установлю комплектующие</li>
+          <li>Соберу, настрою систему и драйверы</li>
+          <li>Протестирую стабильность</li>
+        </ul>
+        <p style="color:#aeb9cc;margin-bottom:24px">Вы получаете готовый ПК, который точно работает.</p>
+        <button class="btn" onclick="orderService('build')">Рассчитать сборку</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=1200&auto=format&fit=crop" alt="Сборка ПК">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container reveal">
+    <span class="eyebrow">Преимущества</span>
+    <h2>Почему обращаются ко мне</h2>
+    <div class="why-grid">
+      <div class="why"><div class="ic">💰</div><h3>Честные цены</h3><p>Стоимость фиксированная, называю её заранее.</p></div>
+      <div class="why"><div class="ic">🏠</div><h3>На дому</h3><p>Ремонт и обслуживание на дому или в удобном для вас месте.</p></div>
+      <div class="why"><div class="ic">🛡️</div><h3>Гарантия</h3><p>Гарантия на все работы.</p></div>
+      <div class="why"><div class="ic">📁</div><h3>Безопасно</h3><p>Бережно отношусь к вашим файлам и данным.</p></div>
+      <div class="why"><div class="ic">💬</div><h3>Простыми словами</h3><p>Объясняю, что было сделано и почему.</p></div>
+      <div class="why"><div class="ic">⚡</div><h3>Быстро</h3><p>Чистка обычно занимает 30–60 минут.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:#fff;border-top:1px solid #e6ebf5;border-bottom:1px solid #e6ebf5">
+  <div class="container reveal">
+    <span class="eyebrow">Этапы</span>
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Заявка</h3><p>Вы оставляете заявку или звоните.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Цена</h3><p>Обсуждаем проблему и сразу называю точную цену.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Работа</h3><p>Приезжаю и выполняю работу.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Проверка</h3><p>Проверяете результат вместе со мной.</p></div>
+      <div class="step"><div class="step-num">5</div><h3>Гарантия</h3><p>Получаете гарантию.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container reveal">
+    <span class="eyebrow">FAQ</span>
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Сколько времени занимает чистка? <span>+</span></button>
+        <div class="faq-a"><p>Обычно 30–60 минут. Если компьютер сильно запущен — чуть дольше, но всегда в заранее оговорённое время.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Сохранятся ли мои файлы при установке Windows? <span>+</span></button>
+        <div class="faq-a"><p>Да, документы, фото и личные файлы я сохраню. Перед установкой обязательно сделаю резервную копию важных данных.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Стоит ли делать апгрейд или лучше купить новый ПК? <span>+</span></button>
+        <div class="faq-a"><p>Разберёмся вместе. Если ваши задачи решаются недорогим апгрейдом — скажу об этом честно и не буду навязывать покупку нового компьютера.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Даёте ли гарантию? <span>+</span></button>
+        <div class="faq-a"><p>Да, на все выполненные работы.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="container reveal">
+    <div class="cta">
+      <div>
+        <h2>Компьютер тормозит, шумит или не запускается?</h2>
+        <p style="color:#cbd5e1;margin-top:10px;max-width:640px">Напишите мне — подскажу, что с ним не так, и назову точную цену до выезда.</p>
+      </div>
+      <a href="#contacts" class="btn">Написать мне →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container reveal">
+    <span class="eyebrow">Контакты</span>
+    <h2>Оставить заявку</h2>
+    <p class="subtitle">Заполните форму — отвечу и назову точную цену.</p>
+
+    <div class="contacts-grid">
+      <div class="contact-info">
+        <h3>Свяжитесь со мной</h3>
+        <p style="color:var(--muted)">Телефон:</p>
+        <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <p style="color:var(--muted)">Telegram / WhatsApp:</p>
+        <a href="https://t.me/your_nickname" target="_blank">@your_nickname</a>
+        <p style="color:var(--muted);margin-top:20px">⏰ Работаю: 7 дней в неделю<br>🏠 Выезд на дом<br>🛡️ Гарантия на все работы</p>
+        <div class="trust" style="margin-top:22px">
+          <div>от 500 ₽<small>чистка ПК</small></div>
+          <div>30–60 мин<small>срок чистки</small></div>
+        </div>
+      </div>
+
+      <form class="form-card" id="leadForm">
+        <h3>Форма заявки</h3>
+        <label>Ваше имя</label>
+        <input type="text" id="name" placeholder="Например, Иван" required>
+        <label>Телефон или Telegram</label>
+        <input type="text" id="contact" placeholder="+7 ... или @username" required>
+        <label>Что нужно сделать?</label>
+        <select id="service">
+          <option value="clean">🧹 Полная чистка ПК — 500 ₽</option>
+          <option value="windows">💿 Установка Windows — 1 500 ₽</option>
+          <option value="upgrade">⬆️ Апгрейд ПК</option>
+          <option value="build">🖥️ Сборка ПК с нуля</option>
+          <option value="other">❓ Другой вопрос / ПК не запускается</option>
+        </select>
+        <div class="estimate" id="estimate"></div>
+        <label>Расскажите подробнее</label>
+        <textarea id="message" rows="4" placeholder="Например: компьютер сильно шумит и греется..."></textarea>
+        <button type="submit" class="btn" style="width:100%;margin-top:22px">Отправить заявку →</button>
+        <p style="color:var(--muted);font-size:14px;text-align:center;margin-top:12px">Напишу точную цену до выезда</p>
+        <div id="success" style="display:none;background:#dcfce7;border:1px solid #86efac;color:#166534;padding:16px;border-radius:12px;margin-top:16px;font-weight:700;text-align:center">✅ Заявка сохранена! Я скоро с вами свяжусь.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Компьютерная помощь без переплат • Чистка • Windows • Апгрейд • Сборка ПК<br>
+  © 2026 • Все работы с гарантией
+</footer>
+
+<a class="floating" href="https://t.me/your_nickname" target="_blank" title="Написать в Telegram">✈</a>
+
+<script>
+const prices = {
+  clean:    {price:'500 ₽', time:'30–60 минут', note:'Фиксированная цена, называю заранее.'},
+  windows:  {price:'1 500 ₽', time:'1–2 часа', note:'Файлы сохраню, сделаю резервную копию.'},
+  upgrade:  {price:'Цена под ваш бюджет', time:'После диагностики', note:'Сначала покажу, что можно улучшить без покупки нового ПК.'},
+  build:    {price:'Цена под ваш бюджет', time:'2–5 дней', note:'Подберу, закуплю, соберу и протестирую.'},
+  other:    {price:'Уточню по заявке', time:'До выезда', note:'Напишу точную цену до выезда.'}
+};
+
+function updateEstimate(){
+  const v = document.getElementById('service').value;
+  const d = prices[v];
+  const el = document.getElementById('estimate');
+  el.innerHTML = `<b>💰 ${d.price}</b> &nbsp;•&nbsp; ⏱ ${d.time}<br><span style="color:#7c2d12">${d.note}</span>`;
+  el.classList.add('show');
+}
+document.getElementById('service').addEventListener('change', updateEstimate);
+updateEstimate();
+
+function orderService(service){
+  document.getElementById('service').value = service;
+  updateEstimate();
+  document.getElementById('contacts').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('name').focus(), 600);
+}
+
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-a');
+    const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+    document.querySelectorAll('.faq-a').forEach(a=>a.style.maxHeight='0px');
+    document.querySelectorAll('.faq-q span').forEach(s=>s.textContent='+');
+    if(!isOpen){
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      btn.querySelector('span').textContent='−';
+    }
+  });
+});
+
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('name').value,
+    contact: document.getElementById('contact').value,
+    service: document.getElementById('service').value,
+    message: document.getElementById('message').value,
+    date: new Date().toLocaleString('ru-RU')
+  };
+  const leads = JSON.parse(localStorage.getItem('pc_leads') || '[]');
+  leads.push(data);
+  localStorage.setItem('pc_leads', JSON.stringify(leads));
+  document.getElementById('success').style.display='block';
+  this.querySelector('button[type="submit"]').textContent='✅ Заявка отправлена';
+  setTimeout(()=>{ this.reset(); updateEstimate(); }, 1200);
+});
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+```
+
+> В коде замени на свои данные: телефон `+7 (900) 000-00-00` и Telegram `@your_nickname`.
